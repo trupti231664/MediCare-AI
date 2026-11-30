@@ -1,0 +1,4 @@
+analysis_period,Allergic Rhinitis,Anemia,Arthritis,Asthma,Bronchitis,COPD,COVID-19,Common Cold,Dengue,Gastroenteritis,Hypertension,Influenza,Malaria,Migraine,Pneumonia,Type 2 Diabetes,Typhoid,Urinary Tract Infection
+Current (2026),378,413,429,420,394,457,334,381,508,398,512,372,396,373,404,538,396,397
+Historical (2015-2025),4492,4631,4535,4544,4691,4841,2684,4563,5122,4603,5154,4583,4603,4580,4628,5212,4588,4446
+Simulated Future (2027-2030),1557,1626,1581,1633,1493,1894,1270,1595,2072,1537,2215,1597,1553,1596,1486,2132,1603,1560

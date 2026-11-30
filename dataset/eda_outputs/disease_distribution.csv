@@ -1,0 +1,19 @@
+disease,Patient_Count,Percentage
+Type 2 Diabetes,7882,6.57
+Hypertension,7881,6.57
+Dengue,7702,6.42
+COPD,7192,5.99
+Anemia,6670,5.56
+Asthma,6597,5.5
+Typhoid,6587,5.49
+Bronchitis,6578,5.48
+Malaria,6552,5.46
+Influenza,6552,5.46
+Migraine,6549,5.46
+Arthritis,6545,5.45
+Common Cold,6539,5.45
+Gastroenteritis,6538,5.45
+Pneumonia,6518,5.43
+Allergic Rhinitis,6427,5.36
+Urinary Tract Infection,6403,5.34
+COVID-19,4288,3.57

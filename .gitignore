@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.vscode/
+# Large machine learning model files
+best_model.pkl
+best_model_compressed.pkl

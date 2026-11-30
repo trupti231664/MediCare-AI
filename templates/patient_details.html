@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediCare AI | Patient Details</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fb;
+            color: #263445;
+        }
+
+        header {
+            background: linear-gradient(120deg, #123c69, #087e8b);
+            color: white;
+            padding: 25px 6%;
+        }
+
+        .container {
+            width: 88%;
+            max-width: 1000px;
+            margin: 35px auto;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #14566a;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .item {
+            padding: 12px;
+            background: #f5f9fb;
+            border-radius: 8px;
+        }
+
+        .item strong {
+            display: block;
+            color: #637386;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .item span {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .button {
+            display: inline-block;
+            background: #087e8b;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 7px;
+            margin-top: 15px;
+        }
+
+        .button:hover {
+            background: #06636e;
+        }
+
+        .disclaimer {
+            color: #667085;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #718096;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                width: 94%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🩺 MediCare AI</h1>
+    <p>Patient Information</p>
+</header>
+
+<div class="container">
+
+    <div class="section">
+        <h2>Patient Details</h2>
+
+        <div class="details">
+
+            <div class="item">
+                <strong>Patient ID</strong>
+                <span>{{ patient.patient_id }}</span>
+            </div>
+
+            <div class="item">
+                <strong>Age</strong>
+                <span>{{ patient.age }} years</span>
+            </div>
+
+            <div class="item">
+                <strong>Gender</strong>
+                <span>{{ patient.gender }}</span>
+            </div>
+
+            <div class="item">
+                <strong>Blood Pressure Category</strong>
+                <span>{{ patient.blood_pressure_category or "N/A" }}</span>
+            </div>
+
+            <div class="item">
+                <strong>Glucose Category</strong>
+                <span>{{ patient.glucose_category or "N/A" }}</span>
+            </div>
+
+            <div class="item">
+                <strong>Allergy Status</strong>
+                <span>{{ patient.allergy_status or "N/A" }}</span>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Symptom Information</h2>
+
+        <div class="details">
+
+            {% for symptom in [
+                ('Fever', patient.fever),
+                ('Cough', patient.cough),
+                ('Fatigue', patient.fatigue),
+                ('Headache', patient.headache),
+                ('Nausea', patient.nausea),
+                ('Vomiting', patient.vomiting),
+                ('Diarrhea', patient.diarrhea),
+                ('Body Pain', patient.body_pain),
+                ('Sore Throat', patient.sore_throat),
+                ('Breathing Difficulty', patient.breathing_difficulty),
+                ('Chest Pain', patient.chest_pain),
+                ('Rash', patient.rash),
+                ('Joint Pain', patient.joint_pain),
+                ('Frequent Urination', patient.frequent_urination),
+                ('Excessive Thirst', patient.excessive_thirst)
+            ] %}
+
+            <div class="item">
+                <strong>{{ symptom[0] }}</strong>
+                <span>{{ "Yes" if symptom[1] else "No" }}</span>
+            </div>
+
+            {% endfor %}
+
+            <div class="item">
+                <strong>Symptom Duration</strong>
+                <span>{{ patient.symptom_duration_days or 0 }} days</span>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Experimental Model Prediction</h2>
+
+        <div class="details">
+
+            <div class="item">
+                <strong>Predicted Disease</strong>
+                <span>{{ patient.predicted_disease or "No prediction" }}</span>
+            </div>
+
+            <div class="item">
+                <strong>Model Score</strong>
+                <span>
+                    {% if patient.model_score_percent is not none %}
+                        {{ patient.model_score_percent }}%
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </span>
+            </div>
+
+            <div class="item">
+                <strong>Prediction Date</strong>
+                <span>{{ patient.prediction_date or "N/A" }}</span>
+            </div>
+
+        </div>
+
+        <p class="disclaimer" style="margin-top:20px;">
+            This is an experimental prediction from a synthetic-data
+            machine learning model. It is not a medical diagnosis,
+            clinical confidence score, or treatment recommendation.
+        </p>
+
+    </div>
+
+    <a href="{{ url_for('dashboard') }}" class="button">
+        Back to Dashboard
+    </a>
+
+</div>
+
+<footer>
+    MediCare AI | MCA Academic Project
+</footer>
+
+</body>
+</html>
