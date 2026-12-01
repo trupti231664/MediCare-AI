@@ -141,7 +141,23 @@ DB_NAME=medicare_db
 
 Never upload your actual `.env` file or database password to GitHub.
 
-### Step 4: Configure MySQL Database
+
+## 4. Application Screenshots
+
+### Home Page
+![MediCare AI Home Page](screenshots/home.png)
+
+### Dashboard
+![MediCare AI Dashboard](screenshots/dashboard.png)
+
+### Patient Details
+![Patient Details](screenshots/patient_details.png)
+
+### Experimental Prediction Result
+![Prediction Result](screenshots/prediction.png)
+
+
+### Step 5: Configure MySQL Database
 
 Open MySQL Workbench and create the database:
 
@@ -157,7 +173,7 @@ Configure the required tables:
 
 Use the project's database setup scripts or SQL definitions to create the tables before running the application.
 
-### Step 5: Train the Machine Learning Model
+### Step 6: Train the Machine Learning Model
 
 The trained model file is not included in the Git repository because of its large size.
 
@@ -179,7 +195,7 @@ The model is trained using:
 dataset/MediCare_120K_Dataset.csv
 ```
 
-### Step 6: Run the Flask Application
+### Step 7: Run the Flask Application
 
 Start the application:
 
