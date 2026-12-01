@@ -142,7 +142,7 @@ DB_NAME=medicare_db
 Never upload your actual `.env` file or database password to GitHub.
 
 
-## 4. Application Screenshots
+## 8. Application Screenshots
 
 ### Home Page
 ![MediCare AI Home Page](screenshots/home.png)
